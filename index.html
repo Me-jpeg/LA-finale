@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доступная интерактивная фотогалерея</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        #image {
+            width: 80%;
+            max-width: 600px;
+            height: 400px;
+            margin: 20px auto;
+            border: 10px solid #333;
+            background-color: #8e8e8e;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .preview {
+            width: 150px;
+            height: 100px;
+            border: 3px solid #ccc;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        /* Стиль для фокуса клавиатуры (важно для aXe и WAVE) */
+        .preview:focus {
+            outline: 5px solid orange;
+            transform: scale(1.05);
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body onload="initializeGallery()">
+
+    <header>
+        <h1>Интерактивная галерея</h1>
+    </header>
+
+    <main>
+        <div id="image">
+            Наведите курсор или используйте Tab для выбора фото
+        </div>
+
+        <section class="gallery">
+            <img class="preview" alt="Горное озеро в лучах заката" src="https://picsum.photos/id/10/600/400"
+                onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+
+            <img class="preview" alt="Лесная тропа весной" src="https://picsum.photos/id/28/600/400"
+                onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+
+            <img class="preview" alt="Вид на море с высоты птичьего полета" src="https://picsum.photos/id/35/600/400"
+                onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+
+            <img class="preview" alt="Звездное небо над горами" src="https://picsum.photos/id/48/600/400"
+                onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+
+            <img class="preview" alt="Заброшенный маяк на побережье" src="https://picsum.photos/id/56/600/400"
+                onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+
+            <img class="preview" alt="Старый мост в тумане" src="https://picsum.photos/id/62/600/400"
+                onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        </section>
+
+        <p>Узнайте больше в <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank">руководстве по
+                доступности WCAG</a>.</p>
+    </main>
+
+    <footer>
+        <p>Разработано для финального проекта по веб-разработке. 2026.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
